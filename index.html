@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d1a">
+  <title>PeerStudy | P2P Study Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <div class="orb orb-one"></div><div class="orb orb-two"></div>
+  <main>
+    <nav class="nav"><div class="brand"><div class="logo">P</div><div><strong>PeerStudy</strong><small>Decentralised Study Room</small></div></div><span id="status"><i></i> Offline</span></nav>
+
+    <section class="hero">
+      <div class="eyebrow">WEBRTC · PEER TO PEER · PRIVATE</div>
+      <h1>Study together.<br><span>Without a chat server.</span></h1>
+      <p>Open the same private room on two devices and exchange messages and notes directly between peers.</p>
+    </section>
+
+    <section class="card setup">
+      <div class="section-title"><div class="icon">↗</div><div><h2>Enter your study room</h2><p>Use the exact same room code on both devices.</p></div></div>
+      <div class="setup-grid">
+        <label><span>Your name</span><input id="name" placeholder="Your name" value="Shaleen"></label>
+        <label><span>Private room code</span><input id="room" placeholder="e.g. popsicles24"></label>
+        <button id="start"><span>Create / Join Room</span><b>→</b></button>
+      </div>
+      <div class="privacy"><span>◈</span><p><strong>Privacy first.</strong> Messages are exchanged peer-to-peer. No application database stores your chat.</p></div>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="room-bar"><div><span class="pulse"></span><strong>Room connected</strong><small>Direct peer session active</small></div><p id="peers">Peers: 0</p></div>
+      <div class="grid">
+        <section class="card chat-card">
+          <div class="card-head"><div><span class="kicker">REAL-TIME</span><h2>Live Chat</h2></div><div class="mini-icon">✦</div></div>
+          <div id="messages"><div class="empty-state"><div>⌁</div><strong>No messages yet</strong><span>Say hello when another peer joins.</span></div></div>
+          <div class="row"><input id="msg" maxlength="1000" placeholder="Type a message..."><button id="send">Send <span>↗</span></button></div>
+        </section>
+        <section class="card notes-card">
+          <div class="card-head"><div><span class="kicker">SHARED SPACE</span><h2>Study Notes</h2></div><div class="mini-icon">✎</div></div>
+          <textarea id="notes" maxlength="8000" placeholder="Write important formulas, topics, reminders or study notes here..."></textarea>
+          <button id="syncNotes" class="secondary">↻ &nbsp; Sync Notes With Peers</button>
+          <div class="local-note">Saved locally on this device</div>
+        </section>
+      </div>
+    </section>
+
+    <footer><span>PeerStudy</span><p>Built by <strong>Shaleen Gangawat</strong> · SAP ID 590023832</p><small>Decentralised Web Application · WebRTC</small></footer>
+  </main>
+  <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
